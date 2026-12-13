@@ -1,5 +1,8 @@
 classes/
 *.jar
 original/
+original-player/
+*.zip
+legacy-play/
 recovered/
 decompiled/

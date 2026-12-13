@@ -58,8 +58,17 @@ class Battlezone extends Game {
       return;
     }
     p.path(
-        mint, cx - 25 * s, 250 + 10 * s, cx - 20 * s, 250, cx + 20 * s, 250, cx + 25 * s,
-        250 + 10 * s, cx - 25 * s, 250 + 10 * s);
+        mint,
+        cx - 25 * s,
+        250 + 10 * s,
+        cx - 20 * s,
+        250,
+        cx + 20 * s,
+        250,
+        cx + 25 * s,
+        250 + 10 * s,
+        cx - 25 * s,
+        250 + 10 * s);
     p.path(
         mint, cx - 14 * s, 250, cx - 9 * s, 250 - 9 * s, cx + 9 * s, 250 - 9 * s, cx + 14 * s, 250);
     p.circle(pink, cx, 250 - 4 * s, 2 * s, false);

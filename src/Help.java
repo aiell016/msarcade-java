@@ -36,17 +36,23 @@ class Help {
     },
     {
       "Tempest",
-      "Shoot down the tunnel lanes. Enemies that reach the rim chase you. Clear all enemies to"
-          + " advance and recharge the zapper.",
+      "Dots mark incoming enemies. Shoot tankers and their flippers, dodge enemy shots and pulsing"
+          + " lanes, and fire to shorten green spikes. Steer clear of spikes during the descent."
+          + " Open tubes stop at the ends. Level 99 repeats. G opens the map. Through level 99"
+          + " stops after one clear of 99.",
       "Left / Right rotate. Point the mouse toward a lane. Hold Z or left click to fire. Space"
           + " clears active enemies once per wave.",
-      "Shots score 150 per enemy. The zapper scores 100 per enemy. Contact at the rim costs a life."
+      "Flippers score 150, tankers 100, spikers 50, fuseballs 250 and pulsars 200. Spike hits score"
+          + " 2. The zapper scores 100 per enemy. Contact at the rim costs a life."
     }
   };
   static String common =
-      "1-5 select games in menu order and reset the run. Enter, P, Esc or F3 starts, pauses or"
-          + " resumes. R or F2 restarts immediately. M toggles sound. F1 opens help. Enter closes"
-          + " help and leaves play paused.\n\n"
+      "Auto Play (B) takes over the current run. Finish wave pauses at the next wave. Continuous"
+          + " keeps going. C switches duration. Take Control (B) returns to manual play. Assisted"
+          + " runs protect lives and add emergency city defense. Restart clears the assisted score"
+          + " label. 1-5 select games in menu order and reset the run. Enter, P, Esc or F3 starts,"
+          + " pauses or resumes. R or F2 restarts immediately. M toggles sound. F1 opens help."
+          + " Enter closes help and leaves play paused.\n\n"
           + "+ / - or wheel zooms from 50% to 400%. 0 or Fit restores the full board. I J K L move"
           + " the view up, left, down and right. Right-drag pans. Pinch depends on Windows gesture"
           + " support.\n\n"

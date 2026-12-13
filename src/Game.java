@@ -90,6 +90,7 @@ class Input {
 class Body {
   double x, y, dx, dy;
   int size, age;
+  boolean targeted;
 
   Body(double x, double y, double dx, double dy, int size) {
     this.x = x;

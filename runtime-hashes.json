@@ -1,0 +1,20 @@
+{
+  "app.js": "fe9381058c5efd1297e45f03ca067c6178846ca2cb939da3cd506cc1bce4a930",
+  "package.json": "ef12fb969b2b303549b3a0952ca0889630abd66201beea7a7eda3994428da081",
+  "server.mjs": "60b6aa26e34ef0bf90acb68af392a2d77394ad59d19565432bbcc9b8c7350c5c",
+  "coi-serviceworker.js": "35e88c10cc612c5189c8c302365d3a608abd796594c4c80c37c927ae9141dd9c",
+  "LICENSE": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+  ".gitignore": "191f1321af3d8eeb49a8bf2104d60bbf50ebf4ad19920dbd8aff797224bc87e6",
+  "README.md": "c7dd89ec4baedcd1ee1e6f4dea5a652cd9ae93094524dfdb281c1589448e5b60",
+  "index.html": "b5c4d16c9ada1530831a875915106b558483ef93056c3b186574ecd41236cdde",
+  "NOTICE.md": "7cc70f7dd7996aa67223288e0fc064bc8a3636fbca0a7bda415953dc88f9e4f2",
+  "runtime/boxedwine.js": "e67c6f33f5c91e3018db128089f0ea85a9772a33988e5c25d1552bdc66c026a6",
+  "runtime/boxedwine-shell.js": "0b4da185140e5b76756e3643d6d22240d06cd828203276e0f87f782a3fab8122",
+  "runtime/boxedwine.wasm": "9151c1b4c9a7867feec456418b3a7a63005ed0fa5fd60746af2d55557e5fa4c2",
+  "runtime/browserfs.boxedwine.js": "38d26de2375fab8b67706eb3a8703fad1810e7cee0c031c05c997b83a4220fd0",
+  "runtime/jszip.min.js": "9e170a21bb67ccf7dcab122c726e72637105a45d893350afa9b7a38369a0c1fd",
+  "fs/wine1.7.55-v8-min-online.zip": "605bf916b9b1a47d9cd68790de9c07dcc6b04e36e2a039072194c9d69e6cfa7f",
+  "fs/fullWine1.7.55-v8.zip": "0fccfd4239406364c8d5707960411131ab9841056de83e0c27c053a9d4f93c44",
+  "scripts/fetch-runtime.mjs": "0ecb610ac84b06c41cf75afb551cb9e9a8296744213e959cb67a1cf8ef8eb07b",
+  "scripts/fetch-64-parts.mjs": "24dfddcbbc67b9c53a2467694acdd3d401c8606da0055ab9400d99231b8ccfef"
+}
