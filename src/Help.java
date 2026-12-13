@@ -38,7 +38,7 @@ class Help {
       "Tempest",
       "Dots mark incoming enemies. Shoot tankers and their flippers, dodge enemy shots and pulsing"
           + " lanes, and fire to shorten green spikes. Steer clear of spikes during the descent."
-          + " Open tubes stop at the ends. Level 99 repeats. G opens the map. Through level 99"
+          + " Open tubes stop at the ends. Level 99 repeats. G opens the map. Assisted play"
           + " stops after one clear of 99.",
       "Left / Right rotate. Point the mouse toward a lane. Hold Z or left click to fire. Space"
           + " clears active enemies once per wave.",
@@ -47,10 +47,7 @@ class Help {
     }
   };
   static String common =
-      "Auto Play (B) takes over the current run. Finish wave pauses at the next wave. Continuous"
-          + " keeps going. C switches duration. Take Control (B) returns to manual play. Assisted"
-          + " runs protect lives and add emergency city defense. Restart clears the assisted score"
-          + " label. 1-5 select games in menu order and reset the run. Enter, P, Esc or F3 starts,"
+      "Auto Play (B) runs through level 99 in Tempest and continues across waves in the other games. B takes control. Your manual score freezes on first use. Later points stay assisted until a fresh run. These games award no wallet credits. Auto Play protects lives and cities. 1-5 select games in menu order and reset the run. Enter, P, Esc or F3 starts,"
           + " pauses or resumes. R or F2 restarts immediately. M toggles sound. F1 opens help."
           + " Enter closes help and leaves play paused.\n\n"
           + "+ / - or wheel zooms from 50% to 400%. 0 or Fit restores the full board. I J K L move"

@@ -12,6 +12,6 @@ Read Game.step, then one game's update and draw methods. Trace Input through one
 
 ## Assisted play and Tempest
 
-Press B for Auto Play, C for duration and G for the Tempest level map. See [REFERENCE.md](REFERENCE.md) for source evidence, testing and differences.
+Press B for Auto Play or Take Control and G for the Tempest level map. See [REFERENCE.md](REFERENCE.md) for source evidence, testing and differences.
 
 Run `java -cp classes AutoCheck` and compare Auto-test.txt. For reduced motion set `-Darcade.reduceMotion=true`. OriginalBrowser.py requires a local original folder, Python 3 and Node.js. It downloads a pinned emulator and verifies file digests on first use.

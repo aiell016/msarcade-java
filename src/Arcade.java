@@ -46,16 +46,17 @@ public class Arcade extends JPanel {
   double time;
 
   JButton auto = new JButton("Auto Play"), map = new JButton("Level map");
-  JComboBox<String> scope = new JComboBox<>(new String[] {"Finish wave", "Continuous"});
+  int manualScore;
   boolean automatic, assisted, practice;
   int cleared;
 
   void automate() {
-    if (game.lives <= 0) return;
+    if (cleared != 0 || game.lives <= 0) return;
     automatic = !automatic;
     input.clear();
     cleared = 0;
     if (automatic) {
+      if (!assisted) manualScore = game.score;
       assisted = true;
       paused = false;
     }
@@ -106,12 +107,7 @@ public class Arcade extends JPanel {
     automatic = assisted = practice = false;
     cleared = 0;
     map.setVisible(choice == 4);
-    if (choice == 4 && scope.getItemCount() == 2) scope.addItem("Through level 99");
-    if (choice != 4 && scope.getItemCount() == 3) {
-      if (scope.getSelectedIndex() == 2) scope.setSelectedIndex(0);
-      scope.removeItemAt(2);
-    }
-
+    manualScore = 0;
     index = choice;
     game = create(choice);
     view.fit();
@@ -127,8 +123,7 @@ public class Arcade extends JPanel {
   }
 
   void toggle() {
-    cleared = 0;
-    if (game.lives <= 0) reset(index);
+    if (cleared != 0 || game.lives <= 0) reset(index);
     paused = !paused;
     input.clear();
     requestFocusInWindow();
@@ -176,9 +171,6 @@ public class Arcade extends JPanel {
               case VK_B:
                 automate();
                 input.keys.add(k);
-                break;
-              case VK_C:
-                scope.setSelectedIndex((scope.getSelectedIndex() + 1) % scope.getItemCount());
                 break;
               case VK_G:
                 showMap();
@@ -294,10 +286,8 @@ public class Arcade extends JPanel {
         int before = game.lives, wave = game.wave, landings = game instanceof Tempest t ? t.landings : 0;
         if (automatic) AutoPlay.step(game);
         else game.step(input);
-        boolean advanced = game.wave > wave || game instanceof Tempest t && t.landings > landings;
-        if (automatic
-            && advanced
-            && (scope.getSelectedIndex() == 0 || (scope.getSelectedIndex() == 2 && wave == 99))) {
+        if (assisted && wave == 99 && game.lives > 0
+            && game instanceof Tempest t && t.landings > landings) {
           automatic = false;
           paused = true;
           cleared = wave;
@@ -312,13 +302,13 @@ public class Arcade extends JPanel {
     player.sync(game, paused || !sound.isSelected());
     if (player.error != null) sound.setToolTipText(player.error);
     auto.setText(automatic ? "Take Control" : "Auto Play");
-    auto.setEnabled(game.lives > 0);
-    pause.setText(game.lives <= 0 ? "Replay" : paused ? "Play" : "Pause");
+    auto.setEnabled(cleared == 0 && game.lives > 0);
+    pause.setText(cleared != 0 || game.lives <= 0 ? "Replay" : paused ? "Play" : "Pause");
     fit.setText("Fit " + Math.round(view.zoom * 100) + "%");
     status.setText(
-        (assisted ? "ASSISTED   " : practice ? "PRACTICE   " : "")
-            + "SCORE   "
-            + game.score
+        (practice ? "Practice   " : "")
+            + (assisted ? "Manual " + manualScore + "   Assisted +" + (game.score - manualScore)
+                        : "Score " + game.score)
             + (index == 4 ? "    LEVEL   " : "    WAVE   ")
             + game.wave
             + "       "
@@ -356,7 +346,7 @@ public class Arcade extends JPanel {
               : game.tick == 1
                   ? "Press Enter or choose Play"
                   : cleared > 0
-                      ? (index == 4 ? "Level " : "Wave ") + cleared + " cleared  /  Enter to play"
+                      ? (index == 4 ? "Level " : "Wave ") + cleared + " cleared  /  Enter to replay"
                       : "Paused    /    Enter to resume",
           18,
           29,
@@ -408,11 +398,12 @@ public class Arcade extends JPanel {
     }
     bottom.setPreferredSize(new Dimension(640, 94));
     JPanel top = new JPanel(new GridLayout(2, 1)), row = new JPanel();
-    for (JComponent c : new JComponent[] {auto, scope, map}) {
+    for (JComponent c : new JComponent[] {auto, map}) {
       c.setFocusable(false);
       c.setFont(new Font("SansSerif", Font.BOLD, 15));
       row.add(c);
     }
+    auto.setToolTipText("B toggles Auto Play. Manual score freezes for this run. No wallet credits.");
     auto.addActionListener(e -> automate());
     map.addActionListener(e -> showMap());
     top.add(bar);
