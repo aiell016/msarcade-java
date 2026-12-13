@@ -43,6 +43,7 @@ class Centipede extends Game {
       int col = (int) s.x / 25, row = (int) s.y / 25;
       for (Body b : bugs)
         if (b.x == col && b.y == row) {
+          cues.add("CP8");
           award(b == bugs.get(0) ? 100 : 10);
           bugs.remove(b);
           shots.remove(s);

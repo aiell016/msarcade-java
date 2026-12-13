@@ -53,6 +53,7 @@ class Asteroids extends Game {
         if (b.distance(r.x, r.y) < r.size) {
           bullets.remove(b);
           rocks.remove(r);
+          cues.add(r.size == 36 ? "LEXPLODE" : r.size == 18 ? "MEXPLODE" : "SEXPLODE");
           award(r.size == 36 ? 20 : r.size == 18 ? 50 : 100);
           if (r.size > 9) for (int j = 0; j < 2; j++) rocks.add(rock(r.x, r.y, r.size / 2));
           break;

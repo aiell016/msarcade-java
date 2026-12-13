@@ -15,18 +15,30 @@ abstract class Game {
   Random rng = new Random();
   int score, wave = 1, lives = 3, tick, shield = 100, cooldown;
   boolean shot, impact;
+  final Set<String> cues = new LinkedHashSet<>();
 
   abstract void update(Input i);
 
   abstract void draw(Pen p);
 
   void step(Input i) {
+    cues.clear();
     shot = impact = false;
     if (lives <= 0) return;
     tick++;
     if (shield > 0) shield--;
     if (cooldown > 0) cooldown--;
     update(i);
+  }
+
+  static final String[] fire = {"PFIRE","BZ4","CP2","MC7","TM4"}, loss = {"LEXPLODE","BZ5","CP3","MC4","TM3"};
+  void collectCues(int index, int before, int previousWave) {
+    if (shot) cues.add(fire[index]);
+    if (lives < before) cues.add(loss[index]);
+    if (index == 0 && tick % 36 == 0) cues.add(tick % 72 == 0 ? "BEAT1" : "BEAT2");
+    if (index == 3 && wave > previousWave) cues.add("MC8");
+    if (index == 4 && lives == 0) cues.add("TM8");
+    if (index == 3 && lives == 0) cues.add("MC11");
   }
 
   boolean shoot(boolean wanted, int delay) {

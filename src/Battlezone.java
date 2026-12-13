@@ -5,6 +5,7 @@ import java.util.*;
 
 class Battlezone extends Game {
   double x, y, angle;
+  boolean moving;
   Body tank;
   int kills;
   List<Body> shells = new ArrayList<>();
@@ -16,6 +17,7 @@ class Battlezone extends Game {
   void update(Input i) {
     angle += i.turn() * .027;
     double speed = (i.down(VK_UP) ? 2 : 0) - (i.down(VK_DOWN) ? 1.6 : 0);
+    moving = speed != 0;
     x += speed * cos(angle);
     y += speed * sin(angle);
     if (tank == null || tank.distance(x, y) > 1150) {
@@ -29,6 +31,7 @@ class Battlezone extends Game {
     if (tank.distance(x, y) < 30) damage();
     if (shoot(i.fire(), 32)) shells.add(new Body(x, y, 10 * cos(angle), 10 * sin(angle), 1));
     if (tick % max(70, 190 - 10 * wave) == 0) {
+      cues.add("BZ7");
       double velocity = -(3 + min(10, wave) * .25);
       shells.add(new Body(tank.x, tank.y, velocity * cos(a), velocity * sin(a), 0));
     }
@@ -39,6 +42,7 @@ class Battlezone extends Game {
         shells.remove(b);
       }
       if (b.size == 1 && tank != null && tank.distance(b.x, b.y) < 25) {
+        cues.add("BZ11");
         award(1000);
         tank = null;
         shells.remove(b);

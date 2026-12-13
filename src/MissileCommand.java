@@ -55,6 +55,7 @@ class MissileCommand extends Game {
     for (Body b : new ArrayList<>(interceptors)) {
       b.move();
       if (b.age >= b.size) {
+        cues.add("MC5");
         blasts.add(new Body(b.x, b.y, 0, 0, 0));
         interceptors.remove(b);
       }
@@ -65,6 +66,7 @@ class MissileCommand extends Game {
     for (Body r : new ArrayList<>(raids)) {
       r.move();
       if (blasts.stream().anyMatch(b -> b.distance(r.x, r.y) <= b.size)) {
+        cues.add("MC5");
         award(25 * wave);
         raids.remove(r);
         blasts.add(new Body(r.x, r.y, 0, 0, 1));

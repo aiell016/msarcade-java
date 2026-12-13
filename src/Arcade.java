@@ -15,14 +15,6 @@ public class Arcade extends JPanel {
     "Arrows or mouse aim   /   Space or click fires   /   A S D select and fire bases",
     "Point or turn with arrows   /   Click or Z fires   /   Space zaps"
   };
-  static String[][] sounds = {
-    {"ASTEROID-PFIRE", "ASTEROID-LEXPLODE"},
-    {"BZ-BZ6", "BZ-BZ15"},
-    {"CP-CP2", "CP-CP5"},
-    {"MC-MC3", "MC-MC5"},
-    {"TEMPEST-TM2", "TEMPEST-TM5"}
-  };
-
   static Game create(int n) {
     switch (n) {
       case 0:
@@ -45,7 +37,7 @@ public class Arcade extends JPanel {
   JComboBox<String> games = new JComboBox<>(titles);
   int index, mx = -1, my;
   boolean paused = true, pan;
-  Clip[] clips = new Clip[2];
+  SamplePlayer player = new SamplePlayer();
   JLabel status = new JLabel("", SwingConstants.CENTER),
       help = new JLabel("", SwingConstants.CENTER);
   JButton pause = new JButton("Play"), fit = new JButton("Fit 100%");
@@ -130,29 +122,8 @@ public class Arcade extends JPanel {
     game.step(input);
     paused = true;
     help.setText(hints[index]);
-    for (int k = 0; k < 2; k++) {
-      if (clips[k] != null) clips[k].close();
-      clips[k] = null;
-      try (AudioInputStream stream =
-          AudioSystem.getAudioInputStream(
-              Arcade.class.getResource("/" + sounds[index][k] + ".wav"))) {
-        Clip c = AudioSystem.getClip();
-        c.open(stream);
-        clips[k] = c;
-      } catch (Exception ex) {
-        sound.setToolTipText("Audio unavailable: " + ex);
-      }
-    }
+    player.reset();
     requestFocusInWindow();
-  }
-
-  void playSound(int k) {
-    Clip c = clips[k];
-    if (sound.isSelected() && c != null) {
-      c.stop();
-      c.setFramePosition(0);
-      c.start();
-    }
   }
 
   void toggle() {
@@ -320,7 +291,7 @@ public class Arcade extends JPanel {
           (input.down(VK_I) ? 9 : 0) - (input.down(VK_K) ? 9 : 0));
       aim();
       if (!paused && game.lives > 0) {
-        int wave = game.wave, landings = game instanceof Tempest t ? t.landings : 0;
+        int before = game.lives, wave = game.wave, landings = game instanceof Tempest t ? t.landings : 0;
         if (automatic) AutoPlay.step(game);
         else game.step(input);
         boolean advanced = game.wave > wave || game instanceof Tempest t && t.landings > landings;
@@ -332,11 +303,14 @@ public class Arcade extends JPanel {
           cleared = wave;
           input.clear();
         }
-        if (game.shot) playSound(0);
-        if (game.impact) playSound(1);
+        game.collectCues(index, before, wave);
+        if (sound.isSelected() && !paused)
+          for (String cue : game.cues) player.play(cue, false, 0);
       }
       input.finish();
     }
+    player.sync(game, paused || !sound.isSelected());
+    if (player.error != null) sound.setToolTipText(player.error);
     auto.setText(automatic ? "Take Control" : "Auto Play");
     auto.setEnabled(game.lives > 0);
     pause.setText(game.lives <= 0 ? "Replay" : paused ? "Play" : "Pause");

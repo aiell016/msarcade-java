@@ -34,6 +34,7 @@ class Tempest extends Game {
   }
 
   void steer(Input i) {
+    int oldLane = lane;
     if (i.moved) {
       double best = Double.POSITIVE_INFINITY;
       for (int j = 0; j < tube.n; j++) {
@@ -46,6 +47,7 @@ class Tempest extends Game {
       }
     }
     if (tick % 5 == 0) lane = tube.lane(lane + i.turn());
+    if (oldLane != lane) cues.add("TM1");
   }
 
   void spawn(int lane, double r, int kind) {
@@ -63,7 +65,7 @@ class Tempest extends Game {
           spikes[lane] = 0;
         }
       }
-      if (++flight > 240) {
+      if (++flight > 264) {
         flight = 0;
         landings++;
         start(min(99, wave + 1));
@@ -73,6 +75,7 @@ class Tempest extends Game {
     steer(i);
     if (queued.isEmpty() && remaining > 0) prepare();
     if (remaining > 0 && tick % max(16, 44 - wave * 2) == 1) {
+      cues.add("TM2");
       int k = ++serial;
       int kind =
           wave >= 17 && k % 11 == 0
@@ -85,6 +88,7 @@ class Tempest extends Game {
     }
     if (shoot(firing, 8)) shots.add(new Body(lane, 220, 0, -8, 0));
     if (zap && i.pressed.contains(32) && !enemies.isEmpty()) {
+      cues.add("TM5");
       zap = false;
       award(enemies.size() * 100);
       enemies.clear();
@@ -111,6 +115,7 @@ class Tempest extends Game {
       if (hit != null || e.y >= 218 && (e.x == lane || e.size == TANKER)) {
         if (hit != null) {
           shots.remove(hit);
+          cues.add("TM5");
           award(new int[] {150, 100, 50, 250, 200}[e.size]);
         } else if (e.size != TANKER) damage();
         enemies.remove(e);
@@ -179,7 +184,7 @@ class Tempest extends Game {
       }
     }
     if (t >= 146) {
-      double z = .025 + .975 * pow((t - 146) / 94., 2);
+      double z = .025 + .975 * pow((t - 146) / 118., 2);
       int j = next.lane(lane);
       next.draw(p, z, .15 * z, j);
       next.blaster(p, j, z, gold);
